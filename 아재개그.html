@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아재개그 퀴즈</title>
+<style>
+body{font-family:Arial,sans-serif;background:#ffe9b3;margin:0}
+.wrap{max-width:760px;margin:30px auto;background:#fff;padding:24px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+h1{text-align:center}#barbg{height:18px;background:#ddd;border-radius:9px}#bar{height:18px;width:0;background:#4caf50;border-radius:9px}
+button{display:block;width:100%;margin:10px 0;padding:12px;font-size:18px;border:0;border-radius:10px;background:#2196f3;color:#fff;cursor:pointer}
+#timer{font-weight:bold;color:#e65100;text-align:right}#result{font-size:20px;font-weight:bold;margin-top:10px}
+</style>
+</head><body><div class="wrap">
+<h1>😂 아재개그 퀴즈</h1>
+<div id="barbg"><div id="bar"></div></div>
+<p id="timer"></p><h2 id="q"></h2><div id="opts"></div><div id="result"></div>
+</div>
+<script>
+const all=[
+["왕이 넘어지면?",["왕창","왕비","왕좌","킹"],0,"왕이 넘어져서 왕창!"],
+["가장 추운 바다는?",["동해","남해","썰렁해","북해"],2,"썰렁~해!"],
+["바나나가 웃으면?",["바나나킥","바나웃","웃나나","노랑"],0,"바나나킥!"],
+["세상에서 가장 빠른 떡은?",["시루떡","헐레벌떡","가래떡","인절미"],1,"헐레벌떡!"],
+["세상에서 가장 야한 음식은?",["김치","버섯","라면","떡"],1,"버섯→벗었"],
+["자동차가 웃으면?",["카카오","카하하","붕붕","택시"],0,"Car+카카오"],
+["세상에서 가장 지루한 중학교는?",["잠중","로딩중","노잼중","중중"],1,"로딩중!"],
+["가장 가난한 왕은?",["거지왕","킹","왕초보","왕자"],0,"거지왕"],
+["곰이 다니는 학교는?",["곰등학교","베어스쿨","초등학교","곰고"],0,"곰등학교"],
+["세상에서 가장 뜨거운 과일은?",["사과","천도복숭아","포도","수박"],1,"천도!"],
+["병아리가 잘 먹는 약은?",["삐약","삐약삐약","삐약신","병아리약"],2,"삐약신"],
+["오리가 얼면?",["언덕","언오리","동결오리","얼음"],0,"언덕"]
+];
+all.sort(()=>Math.random()-0.5);
+const quiz=all.slice(0,10);
+let i=0,s=0,t=10,intv;
+function load(){
+document.getElementById('bar').style.width=(i*10)+'%';
+document.getElementById('result').textContent='';
+let q=quiz[i];
+document.getElementById('q').textContent=`문제 ${i+1}. ${q[0]}`;
+let h='';
+q[1].forEach((v,idx)=>h+=`<button onclick="pick(${idx})">${v}</button>`);
+opts.innerHTML=h;t=10;timer.textContent='⏱ '+t;
+clearInterval(intv);
+intv=setInterval(()=>{t--;timer.textContent='⏱ '+t;if(t<=0){clearInterval(intv);show(false);}},1000);
+}
+function pick(x){clearInterval(intv);show(x===quiz[i][2]);}
+function show(ok){
+result.innerHTML=(ok?'✅ 정답! ':'❌ 오답! ')+quiz[i][3];
+if(ok)s++;
+setTimeout(()=>{i++; if(i<quiz.length)load(); else end();},1500);
+}
+function end(){
+document.querySelector('.wrap').innerHTML=`<h1>🎉 종료</h1><h2>${s}/10점</h2><p>${s>=9?'👑 아재신':s>=7?'😎 아재 마스터':s>=5?'😄 아재 새싹':'🍼 MZ 인증'}</p><button onclick="location.reload()">다시하기</button>`;
+}
+load();
+</script></body></html>
